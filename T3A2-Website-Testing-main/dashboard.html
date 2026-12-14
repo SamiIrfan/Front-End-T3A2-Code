@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document metadata and the dashboard's stylesheet. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | College Work</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Shared planner shell: sidebar navigation alongside the dashboard content. -->
+    <div class="container">
+        <aside class="sidebar">
+            <a class="logo-link" href="dashboard.html" aria-label="BSDC College Work home"><img src="bsdclogo.png" data-light-logo="bsdclogo.png" data-dark-logo="darkBSDClogo.png" alt="Burton and South Derbyshire College"></a>
+            <p class="nav-heading">COLLEGE WORK</p>
+            <!-- Links to the other planner pages; the current page is marked active. -->
+            <nav class="nav" aria-label="Main navigation">
+                <a class="nav-link active" href="dashboard.html" aria-current="page">Dashboard</a>
+                <a class="nav-link" href="to-do-list.html">To-Do-List</a>
+                <a class="nav-link" href="calendar.html">Calendar</a>
+                <a class="nav-link" href="notifications.html">Notifications</a>
+                <a class="nav-link" href="settings.html">Settings</a>
+            </nav>
+            <button class="account" id="sign-out" title="Sign out"><span class="avatar avatar-small"><img class="avatar-img" src="bsdclogo.png" alt=""></span><span class="account-info"><strong data-name>Cole Palmer</strong><small data-email>student@bsdc.ac.uk</small></span></button>
+        </aside>
+        <div class="main-content">
+            <!-- Shared page heading and quick links to notifications and settings. -->
+            <header class="header">
+                <div class="header-info">College Work / <span>Dashboard</span></div>
+                <div class="header-actions">
+                    <a class="icon notification-button" href="notifications.html" aria-label="Open notifications"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3a2 2 0 0 0-2 2v1.1C9.5 7 6.5 10.7 6.5 15v7l-2.2 3.2c-.5.8.1 1.8 1 1.8h21.4c.9 0 1.5-1 1-1.8L25.5 22v-7c0-4.3-3-8-7.5-8.9V5a2 2 0 0 0-2-2Zm0 28a3.5 3.5 0 0 0 3.4-2.5h-6.8A3.5 3.5 0 0 0 16 31Z"/></svg><i id="notification-count">0</i></a>
+                    <a class="avatar avatar-large" href="settings.html" aria-label="Open profile settings"><img class="avatar-img" src="bsdclogo.png" alt=""></a>
+                </div>
+            </header>
+            <main>
+                <!-- Dashboard summaries and previews are populated from saved tasks. -->
+                <section class="page active">
+                    <div class="heading">
+                        <div><p class="label">YOUR STUDY SPACE</p><h1>Hey, <span data-first-name>Cole</span> <span class="streak" title="Consecutive days with a completed task">🔥 <span id="streak-label">0-day streak</span></span></h1><p class="text">Here’s what’s happening with your tasks today.</p></div>
+                        <div class="button-group"><a class="button button-primary" href="calendar.html">View Calendar</a><button class="button button-primary" data-create-task>+ New Task</button></div>
+                    </div>
+                    <div class="stats-grid" id="dashboard-stats"></div>
+                    <div class="row">
+                        <section class="card card-upcoming"><div class="card-header"><h2>Up Coming Tasks:</h2><a class="text-button" href="to-do-list.html">See All Tasks &gt;</a></div><div id="dashboard-task-list" class="list"></div></section>
+                        <section class="card card-progress"><h2>Progress:</h2><div id="circle" class="circle"><span id="progress-value">0%</span></div></section>
+                    </div>
+                    <section class="card upcoming-card"><div class="card-header"><h2>Coming Up:</h2><a class="text-button" href="calendar.html">Open Calendar &gt;</a></div><div id="coming-up" class="grid"></div></section>
+                </section>
+            </main>
+        </div>
+    </div>
+    <!-- Native dialogs provide the task editor and delete confirmation surfaces. -->
+    <dialog id="dialog" class="modal">
+        <form id="task-form">
+            <div class="modal-header"><div><h2 id="task-dialog-title">Create a task</h2><p id="task-dialog-description">Add a new task to your study plan</p></div><button class="close-button" type="button" data-close-dialog aria-label="Close dialog">×</button></div>
+            <label>Task Name<input id="name" name="name" placeholder="e.g. Biology Revision" required maxlength="80"></label>
+            <label>Subject<input id="task-subject" name="subject" placeholder="e.g. Biology" required maxlength="50"></label>
+            <label>Due Date<input id="date" name="dueDate" type="date" required></label>
+            <label>Due Time<input id="task-time" name="dueTime" type="time" required></label>
+            <label>Priority<select id="priority" name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+            <div class="modal-actions"><button class="button button-danger" type="button" data-close-dialog>Cancel</button><button class="button button-primary" id="task-submit" type="submit">Add Task</button></div>
+        </form>
+    </dialog>
+    <dialog id="dialog-confirm" class="confirm-modal"><div class="confirm-card"><h2 id="confirm-title">Delete task?</h2><p id="confirm-description"></p></div><div class="modal-actions"><button class="button button-danger" id="confirm-yes">Yes</button><button class="button button-primary" id="confirm-no">No</button></div></dialog>
+    <!-- Shared storage/account behavior loads before the dashboard renderer and task controls. -->
+    <script src="shared.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="task-app.js"></script>
+</body>
+</html>

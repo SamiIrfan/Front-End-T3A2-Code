@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document metadata and the task-list stylesheet. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List | College Work</title>
+    <link rel="stylesheet" href="to-do-list.css">
+</head>
+<body>
+    <!-- Shared planner shell containing navigation, account controls, and task list. -->
+    <div class="container">
+        <aside class="sidebar">
+            <a class="logo-link" href="dashboard.html" aria-label="BSDC College Work home"><img src="bsdclogo.png" data-light-logo="bsdclogo.png" data-dark-logo="darkBSDClogo.png" alt="Burton and South Derbyshire College"></a>
+            <p class="nav-heading">COLLEGE WORK</p>
+            <!-- Standard links to each page in the planner. -->
+            <nav class="nav" aria-label="Main navigation">
+                <a class="nav-link" href="dashboard.html">Dashboard</a>
+                <a class="nav-link active" href="to-do-list.html" aria-current="page">To-Do-List</a>
+                <a class="nav-link" href="calendar.html">Calendar</a>
+                <a class="nav-link" href="notifications.html">Notifications</a>
+                <a class="nav-link" href="settings.html">Settings</a>
+            </nav>
+            <button class="account" id="sign-out" title="Sign out"><span class="avatar avatar-small"><img class="avatar-img" src="bsdclogo.png" alt=""></span><span class="account-info"><strong data-name>Cole Palmer</strong><small data-email>student@bsdc.ac.uk</small></span></button>
+        </aside>
+        <div class="main-content">
+            <!-- Shared account controls and current page label. -->
+            <header class="header">
+                <div class="header-info">College Work / <span>To-Do-List</span></div>
+                <div class="header-actions">
+                    <a class="icon notification-button" href="notifications.html" aria-label="Open notifications"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3a2 2 0 0 0-2 2v1.1C9.5 7 6.5 10.7 6.5 15v7l-2.2 3.2c-.5.8.1 1.8 1 1.8h21.4c.9 0 1.5-1 1-1.8L25.5 22v-7c0-4.3-3-8-7.5-8.9V5a2 2 0 0 0-2-2Zm0 28a3.5 3.5 0 0 0 3.4-2.5h-6.8A3.5 3.5 0 0 0 16 31Z"/></svg><i id="notification-count">0</i></a>
+                    <a class="avatar avatar-large" href="settings.html" aria-label="Open profile settings"><img class="avatar-img" src="bsdclogo.png" alt=""></a>
+                </div>
+            </header>
+            <main>
+                <!-- Filter tabs and task rows; rows are rendered from saved task data. -->
+                <section class="page active">
+                    <div class="heading"><div><p class="label">STAY ON TRACK</p><h1>My To-Do-List</h1><p class="text">Plan your week, one task at a time.</p></div><div class="button-group"><button class="button button-danger" id="delete-all">Clear All Tasks</button><button class="button button-primary" data-create-task>+ New Task</button></div></div>
+                    <section class="card card-tasks">
+                        <div class="tabs" role="tablist" aria-label="Filter tasks"><button class="tab active" data-filter="all">All Tasks</button><button class="tab" data-filter="active">Active Tasks</button><button class="tab" data-filter="completed">Completed</button></div>
+                        <div class="task-header"><span>Task</span><span>Due Date</span><span>Difficulty</span><span></span></div>
+                        <div id="list-tasks" class="task-list"></div>
+                    </section>
+                </section>
+            </main>
+        </div>
+    </div>
+    <!-- Native dialogs hold the task editor and delete confirmation. -->
+    <dialog id="dialog" class="modal">
+        <form id="task-form">
+            <div class="modal-header"><div><h2 id="task-dialog-title">Create a task</h2><p id="task-dialog-description">Add a new task to your study plan</p></div><button class="close-button" type="button" data-close-dialog aria-label="Close dialog">×</button></div>
+            <label>Task Name<input id="name" name="name" placeholder="e.g. Biology Revision" required maxlength="80"></label>
+            <label>Subject<input id="task-subject" name="subject" placeholder="e.g. Biology" required maxlength="50"></label>
+            <label>Due Date<input id="date" name="dueDate" type="date" required></label>
+            <label>Due Time<input id="task-time" name="dueTime" type="time" required></label>
+            <label>Priority<select id="priority" name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+            <div class="modal-actions"><button class="button button-danger" type="button" data-close-dialog>Cancel</button><button class="button button-primary" id="task-submit" type="submit">Add Task</button></div>
+        </form>
+    </dialog>
+    <dialog id="dialog-confirm" class="confirm-modal"><div class="confirm-card"><h2 id="confirm-title">Delete task?</h2><p id="confirm-description"></p></div><div class="modal-actions"><button class="button button-danger" id="confirm-yes">Yes</button><button class="button button-primary" id="confirm-no">No</button></div></dialog>
+    <!-- Shared task state loads before the task-list filter and rendering code. -->
+    <script src="shared.js"></script>
+    <script src="to-do-list.js"></script>
+    <script src="task-app.js"></script>
+</body>
+</html>

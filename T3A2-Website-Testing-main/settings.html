@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document metadata and the settings page stylesheet. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | College Work</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <!-- Shared planner shell containing navigation, account controls, and settings. -->
+    <div class="container">
+        <aside class="sidebar">
+            <a class="logo-link" href="dashboard.html" aria-label="BSDC College Work home"><img src="bsdclogo.png" data-light-logo="bsdclogo.png" data-dark-logo="darkBSDClogo.png" alt="Burton and South Derbyshire College"></a>
+            <p class="nav-heading">COLLEGE WORK</p>
+            <!-- Standard links to each page in the planner. -->
+            <nav class="nav" aria-label="Main navigation">
+                <a class="nav-link" href="dashboard.html">Dashboard</a>
+                <a class="nav-link" href="to-do-list.html">To-Do-List</a>
+                <a class="nav-link" href="calendar.html">Calendar</a>
+                <a class="nav-link" href="notifications.html">Notifications</a>
+                <a class="nav-link active" href="settings.html" aria-current="page">Settings</a>
+            </nav>
+            <button class="account" id="sign-out" title="Sign out"><span class="avatar avatar-small"><img class="avatar-img" src="bsdclogo.png" alt=""></span><span class="account-info"><strong data-name>Cole Palmer</strong><small data-email>student@bsdc.ac.uk</small></span></button>
+        </aside>
+        <div class="main-content">
+            <!-- Shared account controls and current page label. -->
+            <header class="header">
+                <div class="header-info">College Work / <span>Settings</span></div>
+                <div class="header-actions">
+                    <a class="icon notification-button" href="notifications.html" aria-label="Open notifications"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3a2 2 0 0 0-2 2v1.1C9.5 7 6.5 10.7 6.5 15v7l-2.2 3.2c-.5.8.1 1.8 1 1.8h21.4c.9 0 1.5-1 1-1.8L25.5 22v-7c0-4.3-3-8-7.5-8.9V5a2 2 0 0 0-2-2Zm0 28a3.5 3.5 0 0 0 3.4-2.5h-6.8A3.5 3.5 0 0 0 16 31Z"/></svg><i id="notification-count">0</i></a>
+                    <a class="avatar avatar-large" href="settings.html" aria-label="Open profile settings"><img class="avatar-img" src="bsdclogo.png" alt=""></a>
+                </div>
+            </header>
+            <main>
+                <!-- Profile, account, and accessibility panels are switched by their tabs. -->
+                <section class="page active">
+                    <div class="heading"><div><p class="label">YOUR ACCOUNT</p><h1>Settings</h1><p class="text">Keep your details up to date.</p></div></div>
+                    <div class="columns">
+                        <nav class="card tab-list" aria-label="Settings sections"><button class="tab active" data-settings-tab="profile">Profile Details</button><button class="tab" data-settings-tab="account">Account Details</button><button class="tab" data-settings-tab="accessibility">Accessibility</button></nav>
+                        <section class="card card-content">
+                            <div class="section active" id="settings-profile">
+                                <h2>Profile Details</h2><p class="small-text">Update your name and email address.</p>
+                                <form id="profile-form" class="form-card">
+                                    <div class="profile"><span class="avatar avatar-medium"><img class="avatar-img" src="bsdclogo.png" alt=""></span><span><strong data-name>Cole Palmer</strong><small>Student Account</small></span></div>
+                                    <label>Full Name<input id="profile-name" name="name" required></label>
+                                    <label>Email Address<input id="profile-email" name="email" type="email" required></label>
+                                    <button class="button button-primary save-button" type="submit">Save Changes</button><p class="status-message" id="profile-message" role="status"></p>
+                                </form>
+                            </div>
+                            <div class="section" id="settings-account">
+                                <h2>Account Details</h2><p class="small-text">Update your password, make sure it is secure.</p>
+                                <form id="password-form" class="form-card">
+                                    <div class="profile"><span class="avatar avatar-medium"><img class="avatar-img" src="bsdclogo.png" alt=""></span><span><strong data-name>Cole Palmer</strong><small>Student Account</small></span></div>
+                                    <label>Current Password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+                                    <label>New Password<input name="newPassword" type="password" minlength="8" placeholder="e.g. Password123" autocomplete="new-password" required></label>
+                                    <button class="button button-primary save-button" type="submit">Save Changes</button><p class="status-message" id="password-message" role="status"></p>
+                                </form>
+                            </div>
+                            <div class="section" id="settings-accessibility">
+                                <h2>Accessibility</h2><p class="small-text">Adjust how College Work looks for you.</p>
+                                <div class="setting-row"><div><h3>Dark Mode</h3><p>Use a darker color theme across the app.</p></div><label class="switch-control"><input id="dark-mode-toggle" type="checkbox" role="switch" aria-label="Dark Mode"><span class="switch-track" aria-hidden="true"></span></label></div>
+                                <p class="status-message" id="theme-message" role="status"></p>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <!-- Shared account data loads before settings forms and preference controls. -->
+    <script src="shared.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document metadata and the sign-in page stylesheet. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | BSDC</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <!-- Two-column sign-in layout with college branding and account form. -->
+    <main class="container">
+        <section class="brand-side">
+            <img class="logo" src="bsdclogo.png" alt="Burton and South Derbyshire College">
+            <h1>Your Life<br>Your Rules</h1>
+            <p class="tagline">Your tasks, classes and deadlines all in<br class="mobile-break"> one calm place.</p>
+        </section>
+
+        <section class="form-side">
+            <!-- Browser-validated credentials are handled by the shared demo auth script. -->
+            <form class="card" id="login-form" data-auth="login">
+                <p class="eyebrow">WELCOME BACK</p>
+                <h2>Sign into your account</h2>
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input id="email" name="email" type="email" placeholder="e.g. 30272561@bsdc" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="Enter Your Password" required>
+                </div>
+
+                <p class="error" id="form-error" role="alert"></p>
+                <button type="submit">Sign in</button>
+                <p class="form-switch">Don't have an account? <a href="signup.html">Sign up</a></p>
+            </form>
+
+            <footer class="footer">
+                <a href="#">Terms of use</a>
+                <a href="#">Privacy Cookies</a>
+            </footer>
+        </section>
+    </main>
+    <!-- The saved theme preference initializes before the shared sign-in handler. -->
+    <script src="shared.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
