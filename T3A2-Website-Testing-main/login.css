@@ -1,4 +1,4 @@
-/* Use border-box sizing so form and layout dimensions remain predictable. */
+/* Use border-box sizing to form and layout dimensions remain predictable. */
 * {
     box-sizing: border-box;
 }
